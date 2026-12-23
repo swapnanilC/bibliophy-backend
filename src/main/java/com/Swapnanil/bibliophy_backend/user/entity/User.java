@@ -1,5 +1,6 @@
 package com.Swapnanil.bibliophy_backend.user.entity;
 
+import com.Swapnanil.bibliophy_backend.library.entity.Library;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -62,6 +63,13 @@ public class User {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+    private Library library;
+
+    @OneToOne(
+            mappedBy = "user",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private UserProfile profile;
 
     @PrePersist
@@ -74,5 +82,13 @@ public class User {
     @PreUpdate
     protected void onUpdate() {
         updatedAt = Instant.now();
+    }
+
+    public void setLibrary(Library library) {
+        this.library = library;
+
+        if (library != null) {
+            library.setUser(this);
+        }
     }
 }
