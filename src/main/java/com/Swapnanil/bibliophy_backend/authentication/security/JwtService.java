@@ -80,6 +80,23 @@ public class JwtService {
         }
     }
 
+    public boolean isRefreshTokenValid(String token) {
+        try {
+            String tokenType = Jwts.parser()
+                    .verifyWith(signingKey)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .get("tokenType", String.class);
+
+            return "refresh".equals(tokenType);
+
+        } catch (io.jsonwebtoken.JwtException
+                 | IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
     private boolean isAccessToken(String token) {
         String tokenType = Jwts.parser()
                 .verifyWith(signingKey)
