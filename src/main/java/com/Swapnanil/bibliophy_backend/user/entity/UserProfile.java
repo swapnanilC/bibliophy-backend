@@ -39,4 +39,12 @@ public class UserProfile {
 
     @Column(length = 100)
     private String location;
+
+    public void setUser(User user) {
+        this.user = user;
+
+        if (user != null) {
+            user.setProfile(this);
+        }
+    }
 }
