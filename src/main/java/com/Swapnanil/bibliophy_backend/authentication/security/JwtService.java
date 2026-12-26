@@ -20,7 +20,7 @@ public class JwtService {
     public JwtService(JwtProperties jwtProperties) {
         this.jwtProperties = jwtProperties;
 
-        byte[] keyBytes = Base64.getDecoder()
+        byte[] keyBytes = Base64.getUrlDecoder()
                 .decode(jwtProperties.secret());
 
         this.signingKey = Keys.hmacShaKeyFor(keyBytes);

@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -60,5 +61,43 @@ public class GlobalExceptionHandler {
 		ApiErrorResponse response = new ApiErrorResponse(
 				Instant.now(), status.value(), errorCode, message, request.getRequestURI(), fieldErrors);
 		return ResponseEntity.status(status).body(response);
+	}
+
+	@ExceptionHandler(AuthenticationException.class)
+	public ResponseEntity<ApiErrorResponse> handleAuthenticationFailure(
+			AuthenticationException exception,
+			HttpServletRequest request
+	) {
+		return errorResponse(
+				HttpStatus.UNAUTHORIZED,
+				"AUTHENTICATION_FAILED",
+				"Authentication failed or the provided token is invalid.",
+				request,
+				List.of()
+		);
+	}
+
+	@ExceptionHandler(ResourceConflictException.class)
+	public ResponseEntity<ApiErrorResponse> handleResourceConflict(ResourceConflictException exception, HttpServletRequest request) {
+
+		return errorResponse(
+				HttpStatus.CONFLICT,
+				"RESOURCE_CONFLICT",
+				exception.getMessage(),
+				request,
+				List.of()
+		);
+	}
+
+	@ExceptionHandler(ResourceNotFoundException.class)
+	public ResponseEntity<ApiErrorResponse> handleResourceNotFound(ResourceNotFoundException exception, HttpServletRequest request) {
+
+		return errorResponse(
+				HttpStatus.NOT_FOUND,
+				"RESOURCE_NOT_FOUND",
+				exception.getMessage(),
+				request,
+				List.of()
+		);
 	}
 }

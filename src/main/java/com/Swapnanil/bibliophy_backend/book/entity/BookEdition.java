@@ -38,6 +38,10 @@ public class BookEdition {
     @Column(length = 150)
     private String publisher;
 
+    @Size(max = 500)
+    @Column(length = 500)
+    private String coverImageUrl;
+
     private LocalDate publicationDate;
 
     @Size(max = 50)

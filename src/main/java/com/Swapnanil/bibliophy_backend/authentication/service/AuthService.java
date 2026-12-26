@@ -8,6 +8,7 @@ import com.Swapnanil.bibliophy_backend.authentication.repository.RefreshTokenRep
 import com.Swapnanil.bibliophy_backend.authentication.security.CustomUserDetails;
 import com.Swapnanil.bibliophy_backend.authentication.security.JwtProperties;
 import com.Swapnanil.bibliophy_backend.authentication.security.JwtService;
+import com.Swapnanil.bibliophy_backend.common.exception.ResourceConflictException;
 import com.Swapnanil.bibliophy_backend.user.entity.User;
 import com.Swapnanil.bibliophy_backend.user.entity.UserRole;
 import com.Swapnanil.bibliophy_backend.user.repository.UserRepository;
@@ -29,18 +30,17 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final RefreshTokenService refreshTokenService;
-    private final RefreshTokenRepository refreshTokenRepository;
     private final JwtProperties jwtProperties;
 
     @Transactional
     public void register(RegisterRequestDto request) {
 
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username is already taken");
+            throw new ResourceConflictException("Username is already taken");
         }
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email is already registered");
+            throw new ResourceConflictException("Email is already registered");
         }
 
         User user = new User();
@@ -86,7 +86,8 @@ public class AuthService {
 
         String newAccessToken = jwtService.generateAccessToken(userDetails);
 
-        String newRefreshToken = refreshTokenService.rotateRefreshToken(rawRefreshToken);
+        String newRefreshToken =
+                refreshTokenService.rotateRefreshToken(existingToken);
 
         return new AuthResponseDto(
                 newAccessToken,
@@ -103,6 +104,7 @@ public class AuthService {
 
         refreshTokenService.revokeToken(refreshToken);
     }
+
 
 
 }

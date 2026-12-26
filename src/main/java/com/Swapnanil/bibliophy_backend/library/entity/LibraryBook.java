@@ -1,6 +1,7 @@
 package com.Swapnanil.bibliophy_backend.library.entity;
 
 import com.Swapnanil.bibliophy_backend.book.entity.Book;
+import com.Swapnanil.bibliophy_backend.book.entity.BookEdition;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -12,18 +13,18 @@ import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
 @Table(
         name = "library_books",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uk_library_book",
-                        columnNames = {"library_id", "book_id"}
+                        name = "uk_library_edition",
+                        columnNames = {"library_id", "edition_id"}
                 )
         }
 )
+@Getter
+@Setter
+@NoArgsConstructor
 public class LibraryBook {
 
     @Id
@@ -35,12 +36,16 @@ public class LibraryBook {
     private Library library;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id", nullable = false)
-    private Book book;
+    @JoinColumn(name = "edition_id", nullable = false)
+    private BookEdition edition;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private ReadingStatus readingStatus = ReadingStatus.WANT_TO_READ;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private Ownership ownershipType = Ownership.UNKNOWN;
 
     @Min(0)
     @Max(100)
@@ -50,10 +55,6 @@ public class LibraryBook {
     private LocalDate startedAt;
 
     private LocalDate completedAt;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private Ownership ownershipType = Ownership.UNKNOWN;
 
     @Column(nullable = false, updatable = false)
     private Instant addedAt;

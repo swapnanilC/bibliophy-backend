@@ -12,7 +12,9 @@ public interface LibraryBookRepository extends JpaRepository<LibraryBook, Long> 
 
     List<LibraryBook> findByLibraryIdAndReadingStatus(Long libraryId, ReadingStatus readingStatus);
 
-    Optional<LibraryBook> findByLibraryIdAndBookId(Long libraryId, Long bookId);
+    Optional<LibraryBook> findByLibraryIdAndEditionId(Long libraryId, Long editionId);
 
-    boolean existsByLibraryIdAndBookId(Long libraryId, Long bookId);
+    boolean existsByLibraryIdAndEditionId(Long libraryId, Long editionId);
+
+    Optional<LibraryBook> findByIdAndLibraryId(Long id, Long libraryId);
 }

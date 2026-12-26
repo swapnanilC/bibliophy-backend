@@ -80,9 +80,7 @@ public class RefreshTokenService {
     }
 
     @Transactional
-    public String rotateRefreshToken(String rawToken) {
-
-        RefreshToken existingToken = verifyRefreshToken(rawToken);
+    public String rotateRefreshToken(RefreshToken existingToken) {
 
         revokeToken(existingToken);
 
